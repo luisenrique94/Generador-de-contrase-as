@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Genera contraseñas aleatorias y seguras directamente en tu navegador, con longitud configurable, tipos de caracteres y medidor de fortaleza."
+    />
+    <title>Generador de contraseñas</title>
+    <link rel="icon" type="image/svg+xml" href="./assests/img/favicon.svg" />
+    <link rel="stylesheet" href="./assests/css/styles.css" />
+    <script src="./assests/js/app.js" defer></script>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="site-header">
+        <div class="brand">
+          <img
+            src="./assests/img/shield-lock.svg"
+            alt=""
+            class="brand-icon"
+            width="48"
+            height="48"
+          />
+          <div class="brand-text">
+            <h1 class="site-title">Generador de contraseñas</h1>
+            <p class="site-subtitle">
+              Crea claves aleatorias y seguras al instante desde cualquier dispositivo.
+            </p>
+          </div>
+        </div>
+      </header>
+
+      <main class="main-content">
+        <section class="generator-card" aria-labelledby="generator-heading">
+          <h2 id="generator-heading" class="visually-hidden">
+            Configuración y generación de contraseña
+          </h2>
+
+          <form id="generator-form" class="generator-form" novalidate>
+            <div class="output-group">
+              <label for="password-output" class="visually-hidden">
+                Contraseña generada
+              </label>
+              <input
+                id="password-output"
+                class="password-output"
+                type="text"
+                readonly
+                autocomplete="off"
+                autocapitalize="off"
+                spellcheck="false"
+                aria-describedby="strength-summary"
+              />
+
+              <div class="output-actions">
+                <button
+                  id="toggle-visibility"
+                  class="icon-button"
+                  type="button"
+                  aria-label="Ocultar contraseña"
+                  aria-pressed="false"
+                  title="Ocultar contraseña"
+                >
+                  <svg
+                    id="icon-eye-off"
+                    class="icon"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M17.94 17.94A10.94 10.94 0 0 1 12 20c-7 0-11-8-11-8a21.77 21.77 0 0 1 5.06-5.94" />
+                    <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a21.8 21.8 0 0 1-2.16 3.19" />
+                    <path d="M14.12 14.12a3 3 0 1 1-4.24-4.24" />
+                    <line x1="1" y1="1" x2="23" y2="23" />
+                  </svg>
+                  <svg
+                    id="icon-eye"
+                    class="icon hidden"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                    <circle cx="12" cy="12" r="3" />
+                  </svg>
+                </button>
+
+                <button
+                  id="copy-button"
+                  class="copy-button"
+                  type="button"
+                  aria-label="Copiar contraseña al portapapeles"
+                >
+                  <svg
+                    id="icon-copy"
+                    class="icon"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                  </svg>
+                  <svg
+                    id="icon-check"
+                    class="icon hidden"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.4"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <polyline points="20 6 9 17 4 12" />
+                  </svg>
+                  <span id="copy-label">Copiar</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="strength-panel" id="strength-summary">
+              <div class="strength-header">
+                <span class="strength-title">Fortaleza</span>
+                <div class="strength-meta">
+                  <span id="strength-label" class="strength-badge strength-5">
+                    Muy fuerte
+                  </span>
+                  <span id="strength-entropy" class="strength-entropy">
+                    0 bits
+                  </span>
+                </div>
+              </div>
+              <div
+                id="strength-meter"
+                class="strength-bars"
+                role="meter"
+                aria-label="Nivel de fortaleza de la contraseña"
+                aria-valuemin="0"
+                aria-valuemax="4"
+                aria-valuenow="4"
+                aria-valuetext="Muy fuerte"
+              >
+                <span class="strength-bar"></span>
+                <span class="strength-bar"></span>
+                <span class="strength-bar"></span>
+                <span class="strength-bar"></span>
+              </div>
+            </div>
+
+            <fieldset class="control-section">
+              <div class="length-header">
+                <legend class="section-legend">Longitud de la contraseña</legend>
+                <div class="length-number-wrapper">
+                  <label for="length-number" class="visually-hidden">
+                    Cantidad exacta de caracteres
+                  </label>
+                  <input
+                    id="length-number"
+                    class="length-number"
+                    type="number"
+                    min="6"
+                    max="64"
+                    step="1"
+                    value="16"
+                    inputmode="numeric"
+                  />
+                  <span class="length-unit" aria-hidden="true">caract.</span>
+                </div>
+              </div>
+
+              <div class="range-wrapper">
+                <label for="length-range" class="visually-hidden">
+                  Selector deslizante de longitud
+                </label>
+                <input
+                  id="length-range"
+                  class="length-range"
+                  type="range"
+                  min="6"
+                  max="64"
+                  step="1"
+                  value="16"
+                />
+                <div class="range-limits" aria-hidden="true">
+                  <span>6</span>
+                  <span>64</span>
+                </div>
+              </div>
+            </fieldset>
+
+            <fieldset class="control-section">
+              <legend class="section-legend">Caracteres incluidos</legend>
+
+              <div class="options-grid">
+                <label class="option-card" for="include-uppercase">
+                  <span class="option-info">
+                    <span class="option-title">Mayúsculas</span>
+                    <span class="option-sample">A–Z</span>
+                  </span>
+                  <input
+                    id="include-uppercase"
+                    class="switch-input"
+                    type="checkbox"
+                    checked
+                  />
+                  <span class="switch-track" aria-hidden="true"></span>
+                </label>
+
+                <label class="option-card" for="include-lowercase">
+                  <span class="option-info">
+                    <span class="option-title">Minúsculas</span>
+                    <span class="option-sample">a–z</span>
+                  </span>
+                  <input
+                    id="include-lowercase"
+                    class="switch-input"
+                    type="checkbox"
+                    checked
+                  />
+                  <span class="switch-track" aria-hidden="true"></span>
+                </label>
+
+                <label class="option-card" for="include-numbers">
+                  <span class="option-info">
+                    <span class="option-title">Números</span>
+                    <span class="option-sample">0–9</span>
+                  </span>
+                  <input
+                    id="include-numbers"
+                    class="switch-input"
+                    type="checkbox"
+                    checked
+                  />
+                  <span class="switch-track" aria-hidden="true"></span>
+                </label>
+
+                <label class="option-card" for="include-symbols">
+                  <span class="option-info">
+                    <span class="option-title">Especiales</span>
+                    <span class="option-sample">!@#$%&amp;*</span>
+                  </span>
+                  <input
+                    id="include-symbols"
+                    class="switch-input"
+                    type="checkbox"
+                    checked
+                  />
+                  <span class="switch-track" aria-hidden="true"></span>
+                </label>
+              </div>
+            </fieldset>
+
+            <button id="generate-button" class="generate-button" type="submit">
+              <svg
+                id="icon-refresh"
+                class="icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.1"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <polyline points="23 4 23 10 17 10" />
+                <polyline points="1 20 1 14 7 14" />
+                <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15" />
+              </svg>
+              <span id="generate-label">Generar nueva contraseña</span>
+            </button>
+          </form>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <p>
+          Las contraseñas se generan localmente en tu navegador usando criptografía
+          segura y nunca se envían a ningún servidor.
+        </p>
+      </footer>
+    </div>
+
+    <div
+      id="feedback-region"
+      class="feedback-region"
+      role="status"
+      aria-live="polite"
+      aria-atomic="true"
+    ></div>
+
+    <div
+      id="loading-overlay"
+      class="loading-overlay hidden"
+      role="status"
+      aria-live="polite"
+      aria-hidden="true"
+    >
+      <div class="loading-card">
+        <span class="loading-spinner" aria-hidden="true"></span>
+        <p class="loading-text">Generando contraseña segura...</p>
+      </div>
+    </div>
+  </body>
+</html>
